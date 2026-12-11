@@ -82,11 +82,30 @@ static class IntroSystem {
     }
 }
 
+
 static class Scan {
     protected Scanner GetScanner() {
         return new Scanner(System.in);
     }
 }
+
+void PrintCorrectMessage(String elementMessage, int n1, String op, int n2, int answer) {
+
+    if (op.equalsFoldCase("+") && answer == n1 + n2) {
+        System.out.println("You Are Correct That" + n1 + n2 + "=" + answer);
+    }
+
+    if (elementMessage.equalsFoldCase("Correct")) {
+
+        System.out.println("Correct".toUpperCase(Locale.ROOT));
+    }
+
+    else if (elementMessage.equalsFoldCase("Incorrect")) {
+
+        System.out.println("Incorrect".toUpperCase(Locale.ROOT));
+    }
+}
+
 
 void main() throws Exception {
 
@@ -97,36 +116,6 @@ void main() throws Exception {
     Messages messageHeader = new Messages();
     Scanner s = sc.GetScanner();
     String str = s.nextLine();
-
-
-    if (str.equalsFoldCase("Math")) {
-
-        List<String> operatorElements = new ArrayList<>();
-        operatorElements.add("+");
-        operatorElements.add("-");
-        operatorElements.add("*");
-        operatorElements.add("/");
-
-        Random rand = new Random();
-        int size = rand.nextInt(0, 4);
-
-        boolean hasAdd = operatorElements.get(size).equals(
-                new MaxPickedSelections()
-                        .GetSelection(Selections.ADD)
-        );
-
-        if (!hasAdd) {
-            throw new Exception("Cannot Find Add Operator");
-        }
-
-        int numberAnswer = sc.GetScanner().nextInt();
-        if (numberAnswer == Mth.Add(Mth.Number_1(), Mth.Number_2())) {
-
-        }
-
-
-
-    }
 
     int i = str.length();
 
@@ -139,9 +128,38 @@ void main() throws Exception {
         if (str.contains("/")) {
             Routes home = Routes.Home;
             System.out.println(GetRoute(home));
-        } else if (str.contains("/Math")) {
-            Routes math = Routes.Math;
-            System.out.println(GetRoute(math));
+        }
+
+        if (str.equalsFoldCase("Math")) {
+
+            List<String> operatorElements = new ArrayList<>();
+            operatorElements.add("+");
+            operatorElements.add("-");
+            operatorElements.add("*");
+            operatorElements.add("/");
+
+            Random rand = new Random();
+            int size = rand.nextInt(0, 4);
+
+            boolean hasAdd = operatorElements.get(size).equals(
+                    new MaxPickedSelections()
+                            .GetSelection(Selections.ADD)
+            );
+
+            if (hasAdd) {
+
+                System.out.println(Mth.Number_1() + " + " + Mth.Number_2());
+
+                int numberAnswer = sc.GetScanner().nextInt();
+                if (numberAnswer == Mth.Add(Mth.Number_1(), Mth.Number_2())) {
+                    PrintCorrectMessage("Correct", (int) Mth.Number_1(), "+", (int)Mth.Number_2(),numberAnswer);
+                }
+                else {
+                    PrintCorrectMessage("Incorrect", (int) Mth.Number_1(), "+", (int)Mth.Number_2(), numberAnswer);
+                }
+            } else {
+                throw new Exception("Cannot Find Add Operator");
+            }
         }
 
         DBConnection db = new DBConnection();
